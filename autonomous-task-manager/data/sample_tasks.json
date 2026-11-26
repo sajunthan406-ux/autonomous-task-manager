@@ -1,0 +1,42 @@
+[
+  {
+    "id": "T-101",
+    "title": "Review Q3 product launch metrics and KPIs",
+    "status": "completed",
+    "priority": "high",
+    "due_date": "2026-11-20",
+    "depends_on": []
+  },
+  {
+    "id": "T-102",
+    "title": "Draft stakeholder alignment and agenda topics",
+    "status": "pending",
+    "priority": "high",
+    "due_date": "2026-11-28",
+    "depends_on": ["T-101"]
+  },
+  {
+    "id": "T-103",
+    "title": "Compile engineering sprint throughput summary",
+    "status": "pending",
+    "priority": "medium",
+    "due_date": "2026-11-29",
+    "depends_on": []
+  },
+  {
+    "id": "T-104",
+    "title": "Resolve critical customer feedback escalation",
+    "status": "overdue",
+    "priority": "critical",
+    "due_date": "2026-11-15",
+    "depends_on": []
+  },
+  {
+    "id": "T-105",
+    "title": "Finalize Q4 roadmap resource allocation",
+    "status": "pending",
+    "priority": "medium",
+    "due_date": "2026-12-05",
+    "depends_on": ["T-102", "T-104"]
+  }
+]

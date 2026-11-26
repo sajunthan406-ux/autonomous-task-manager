@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: autonomous-task-manager-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_PATH=/app/data_store/autonomous_tasks.db
+      - REPORTS_DIR=/app/reports
+      - SAMPLE_DATA_PATH=/app/data/sample_tasks.json
+    volumes:
+      - task_data:/app/data_store
+      - task_reports:/app/reports
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+
+  evaluator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: autonomous-task-manager-evaluator
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      - BASE_URL=http://app:8000
+      - REPORTS_DIR=/app/reports
+      - SAMPLE_DATA_PATH=/app/data/sample_tasks.json
+    volumes:
+      - task_reports:/app/reports
+    command: ["python", "evaluator.py"]
+    restart: "no"
+
+volumes:
+  task_data:
+  task_reports:

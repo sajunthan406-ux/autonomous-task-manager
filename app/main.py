@@ -2,7 +2,7 @@ import uuid
 import logging
 from typing import Dict, Any, List
 from fastapi import FastAPI, BackgroundTasks, HTTPException, status, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.exceptions import RequestValidationError
 from app.schemas import (
     TaskSubmitRequest, TaskSubmitResponse,
@@ -38,8 +38,13 @@ app = FastAPI(
     title="Autonomous Task Manager API",
     version="1.0.0",
     description="Agentic AI Autonomous Task Manager with deterministic planning, safety gates, fault tolerance, and audit logging.",
+    docs_url="/doc",
     lifespan=lifespan
 )
+
+@app.get("/docs", include_in_schema=False)
+def docs_redirect():
+    return RedirectResponse(url="/doc")
 
 # Custom exception handlers ensuring no stack traces are leaked to clients
 @app.exception_handler(RequestValidationError)

@@ -42,6 +42,10 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+@app.get("/", include_in_schema=False)
+def root_redirect():
+    return RedirectResponse(url="/doc")
+
 @app.get("/docs", include_in_schema=False)
 def docs_redirect():
     return RedirectResponse(url="/doc")
